@@ -24,9 +24,9 @@ class AccountManager:
         self.init(serv, server_accounts_data)
 
     @staticmethod
-    def get_encoded_password(password: str | None = None) -> str:
+    def get_encoded_password(password: str | None = None) -> str | None:
         # Compatibility encoding used by the supplied teaching server.
-        return f"encoded_{password}" if password else ""
+        return f"encoded_{password}" if password else None
 
     def init(
         self,
@@ -47,7 +47,8 @@ class AccountManager:
         operation: Callable[[str, str], OperationResponse],
         duplicate_code: int,
     ) -> Account | None:
-        if not login or not password:
+        encoded_password = self.get_encoded_password(password)
+        if not login or encoded_password is None:
             self.register_exception(
                 OperationException(OperationResponse.NULL_ARGUMENT_EXCEPTION)
             )
@@ -61,8 +62,10 @@ class AccountManager:
                     )
                 )
                 return None
-            response = operation(login, self.get_encoded_password(password))
-            if isinstance(response.body, Account):
+            response = operation(login, encoded_password)
+            if response.code == OperationResponse.SUCCEED and isinstance(
+                response.body, Account
+            ):
                 self.active_accounts[login] = response.body
                 return response.body
             self.register_exception(OperationException(response))

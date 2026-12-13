@@ -146,3 +146,19 @@ def test_ping_retries_without_shell():
         connect.assert_called_with(("localhost", 7000), timeout=1)
     with patch("ru.hse.client.ApiClient.socket.create_connection", side_effect=OSError):
         assert not ApiClient("http://localhost:7000").ping("localhost", 2)
+
+
+@pytest.mark.parametrize("password", [None, ""])
+def test_empty_password_encoding_preserves_public_contract(password):
+    assert AccountManager.get_encoded_password(password) is None
+
+
+@pytest.mark.parametrize("method", ["register", "login"])
+def test_error_with_account_body_cannot_authenticate(method):
+    auth = create_autospec(IAuthorizationSource)
+    data = create_autospec(IAccountDataSource)
+    getattr(auth, method).return_value = R(R.UNDEFINED_ERROR, Account("user"))
+    manager = AccountManager(auth, data)
+    assert getattr(manager, method)("user", "secret") is None
+    assert manager.active_accounts == {}
+    assert manager.get_exceptions()[-1].response.code == R.UNDEFINED_ERROR

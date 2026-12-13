@@ -3,7 +3,7 @@
 
 Результат: **PASS**. Выполнено 9 из 9 шагов.
 
-UTC: 2026-12-13T11:56:41.134870+00:00
+UTC: 2026-12-13T12:03:14.380161+00:00
 
 Commit: `local workspace`
 
@@ -91,13 +91,13 @@ All done! ✨ 🍰 ✨
 [main]	INFO	cli include tests: None
 [main]	INFO	cli exclude tests: None
 [main]	INFO	running on Python 3.14.4
-Run started:2026-12-13 11:56:42.683739+00:00
+Run started:2026-12-13 12:03:15.499458+00:00
 
 Test results:
 	No issues identified.
 
 Code scanned:
-	Total lines of code: 519
+	Total lines of code: 522
 	Total lines skipped (#nosec): 0
 	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
 
@@ -123,9 +123,9 @@ Files skipped (0):
 Код возврата: **0**
 
 ``````text
-........................................................................ [ 64%]
-.......................................                                  [100%]
-111 passed in 8.38s
+........................................................................ [ 62%]
+...........................................                              [100%]
+115 passed in 6.82s
 
 ``````
 
@@ -152,18 +152,18 @@ Files skipped (0):
 [main]	INFO	cli exclude tests: None
 {
   "errors": [],
-  "generated_at": "2026-12-13T11:56:52Z",
+  "generated_at": "2026-12-13T12:03:23Z",
   "metrics": {
     "_totals": {
-      "CONFIDENCE.HIGH": 176,
+      "CONFIDENCE.HIGH": 180,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 33,
       "CONFIDENCE.UNDEFINED": 0,
       "SEVERITY.HIGH": 0,
-      "SEVERITY.LOW": 209,
+      "SEVERITY.LOW": 213,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 1451,
+      "loc": 1463,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -233,15 +233,15 @@ Files skipped (0):
       "skipped_tests": 0
     },
     "tests/test_regressions.py": {
-      "CONFIDENCE.HIGH": 28,
+      "CONFIDENCE.HIGH": 32,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 0,
       "CONFIDENCE.UNDEFINED": 0,
       "SEVERITY.HIGH": 0,
-      "SEVERITY.LOW": 28,
+      "SEVERITY.LOW": 32,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 122,
+      "loc": 134,
       "nosec": 0,
       "skipped_tests": 0
     }
@@ -295,7 +295,7 @@ Files skipped (0):
       "test_name": "subprocess_without_shell_equals_true"
     },
     {
-      "code": "85         # assert\n86         assert account is not None\n87         assert account.active_session\n",
+      "code": "85         # assert\n86         assert account is not None\n87         assert account.active_session is not None\n",
       "col_offset": 8,
       "end_col_offset": 34,
       "filename": "tests/ru/hse/client/TestServerClientSystem.py",
@@ -315,9 +315,9 @@ Files skipped (0):
       "test_name": "assert_used"
     },
     {
-      "code": "86         assert account is not None\n87         assert account.active_session\n88 \n",
+      "code": "86         assert account is not None\n87         assert account.active_session is not None\n88 \n",
       "col_offset": 8,
-      "end_col_offset": 37,
+      "end_col_offset": 49,
       "filename": "tests/ru/hse/client/TestServerClientSystem.py",
       "issue_confidence": "HIGH",
       "issue_cwe": {
@@ -335,7 +335,7 @@ Files skipped (0):
       "test_name": "assert_used"
     },
     {
-      "code": "101         # assert\n102         assert account is not None\n103         assert account.active_session\n",
+      "code": "101         # assert\n102         assert account is not None\n103         assert account.active_session is not None\n",
       "col_offset": 8,
       "end_col_offset": 34,
       "filename": "tests/ru/hse/client/TestServerClientSystem.py",
@@ -355,9 +355,9 @@ Files skipped (0):
       "test_name": "assert_used"
     },
     {
-      "code": "102         assert account is not None\n103         assert account.active_session\n104 \n",
+      "code": "102         assert account is not None\n103         assert account.active_session is not None\n104 \n",
       "col_offset": 8,
-      "end_col_offset": 37,
+      "end_col_offset": 49,
       "filename": "tests/ru/hse/client/TestServerClientSystem.py",
       "issue_confidence": "HIGH",
       "issue_cwe": {
@@ -4671,7 +4671,7 @@ Files skipped (0):
       "test_name": "assert_used"
     },
     {
-      "code": "147     with patch(\"ru.hse.client.ApiClient.socket.create_connection\", side_effect=OSError):\n148         assert not ApiClient(\"http://localhost:7000\").ping(\"localhost\", 2)\n",
+      "code": "147     with patch(\"ru.hse.client.ApiClient.socket.create_connection\", side_effect=OSError):\n148         assert not ApiClient(\"http://localhost:7000\").ping(\"localhost\", 2)\n149 \n",
       "col_offset": 8,
       "end_col_offset": 74,
       "filename": "tests/test_regressions.py",
@@ -4689,9 +4689,89 @@ Files skipped (0):
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
       "test_id": "B101",
       "test_name": "assert_used"
+    },
+    {
+      "code": "152 def test_empty_password_encoding_preserves_public_contract(password):\n153     assert AccountManager.get_encoded_password(password) is None\n154 \n",
+      "col_offset": 4,
+      "end_col_offset": 64,
+      "filename": "tests/test_regressions.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 153,
+      "line_range": [
+        153
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "161     manager = AccountManager(auth, data)\n162     assert getattr(manager, method)(\"user\", \"secret\") is None\n163     assert manager.active_accounts == {}\n",
+      "col_offset": 4,
+      "end_col_offset": 61,
+      "filename": "tests/test_regressions.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 162,
+      "line_range": [
+        162
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "162     assert getattr(manager, method)(\"user\", \"secret\") is None\n163     assert manager.active_accounts == {}\n164     assert manager.get_exceptions()[-1].response.code == R.UNDEFINED_ERROR\n",
+      "col_offset": 4,
+      "end_col_offset": 40,
+      "filename": "tests/test_regressions.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 163,
+      "line_range": [
+        163
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "163     assert manager.active_accounts == {}\n164     assert manager.get_exceptions()[-1].response.code == R.UNDEFINED_ERROR\n",
+      "col_offset": 4,
+      "end_col_offset": 74,
+      "filename": "tests/test_regressions.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 164,
+      "line_range": [
+        164
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
     }
   ]
 }Raw Bandit tests exit code: 1
-PASS: 209 test findings match reviewed source fragments
+PASS: 213 test findings match reviewed source fragments
 
 ``````
