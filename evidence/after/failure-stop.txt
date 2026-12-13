@@ -1,0 +1,14 @@
+
+=== 1. black: /tmp/okit-task6-venv/bin/python -m black --workers 1 --check --diff src tests scripts vulture_whitelist.py ===
+--- /tmp/okit-task6-negative/src/invalid_format.py	2026-12-13 11:59:27.822688+00:00
++++ /tmp/okit-task6-negative/src/invalid_format.py	2026-12-13 11:59:28.175172+00:00
+@@ -1 +1 @@
+-x=  1
++x = 1
+would reformat /tmp/okit-task6-negative/src/invalid_format.py
+
+Oh no! 💥 💔 💥
+1 file would be reformatted, 20 files would be left unchanged.
+Exit code: 1
+Runner exit code: 1
+Verified: exactly one check ran; failed black blocked all later checks.

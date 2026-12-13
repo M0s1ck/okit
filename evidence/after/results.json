@@ -1,0 +1,95 @@
+[
+  {
+    "step": "1. black",
+    "command": [
+      "-m",
+      "black",
+      "--workers",
+      "1",
+      "--check",
+      "--diff",
+      "src",
+      "tests",
+      "scripts",
+      "vulture_whitelist.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "step": "2. flake8",
+    "command": [
+      "-m",
+      "flake8",
+      "src",
+      "--extend-ignore=CCR001"
+    ],
+    "exit_code": 0
+  },
+  {
+    "step": "3. cognitive complexity",
+    "command": [
+      "-m",
+      "flake8",
+      "src",
+      "--select=CCR001",
+      "--max-cognitive-complexity=7"
+    ],
+    "exit_code": 0
+  },
+  {
+    "step": "4. pyrefly",
+    "command": [
+      "-m",
+      "pyrefly",
+      "check"
+    ],
+    "exit_code": 0
+  },
+  {
+    "step": "5. vulture",
+    "command": [
+      "-m",
+      "vulture",
+      "src",
+      "vulture_whitelist.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "step": "6. bandit",
+    "command": [
+      "-m",
+      "bandit",
+      "-r",
+      "src"
+    ],
+    "exit_code": 0
+  },
+  {
+    "step": "7. pytest (unit, integration and Java system tests)",
+    "command": [
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "exit_code": 0
+  },
+  {
+    "step": "8. vulture tests with production uses and reviewed whitelist",
+    "command": [
+      "-m",
+      "vulture",
+      "src",
+      "tests",
+      "vulture_whitelist.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "step": "9. bandit tests with explicit finding review",
+    "command": [
+      "scripts/review_bandit_tests.py"
+    ],
+    "exit_code": 0
+  }
+]

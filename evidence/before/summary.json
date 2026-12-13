@@ -1,0 +1,38 @@
+[
+  {
+    "step": "black",
+    "exit_code": 123
+  },
+  {
+    "step": "flake8",
+    "exit_code": 1
+  },
+  {
+    "step": "complexity",
+    "exit_code": 1
+  },
+  {
+    "step": "pyrefly",
+    "exit_code": 1
+  },
+  {
+    "step": "vulture-src",
+    "exit_code": 3
+  },
+  {
+    "step": "bandit-src",
+    "exit_code": 1
+  },
+  {
+    "step": "pytest",
+    "exit_code": 2
+  },
+  {
+    "step": "vulture-tests",
+    "exit_code": 3
+  },
+  {
+    "step": "bandit-tests",
+    "exit_code": 1
+  }
+]

@@ -1,0 +1,1465 @@
+[
+  {
+    "fingerprint": "2825d68db94ca11e3ccac863926187ea8973fc2db40f3f03e22e1fed04029a23",
+    "file": "tests/ru/hse/client/TestServerClientSystem.py",
+    "rule": "B404",
+    "code": "5 import pytest\n6 from subprocess import Popen, PIPE, STDOUT, TimeoutExpired\n7 from pathlib import Path\n",
+    "reason": "Fixture imports subprocess to start the supplied Java server."
+  },
+  {
+    "fingerprint": "79891d5d59dcd28357e0293bade5c4cb803347a5441482e33884150a3ff0ee99",
+    "file": "tests/ru/hse/client/TestServerClientSystem.py",
+    "rule": "B603",
+    "code": "59         with (server_dir / \"server.log\").open(\"w\") as log:\n60             process = Popen(\n61                 [java, \"-jar\", \"HomeTask04Java.jar\"],\n62                 cwd=server_dir,\n63                 stdin=PIPE,\n64                 stdout=log,\n65                 stderr=STDOUT,\n66                 text=True,\n67             )\n68             try:\n",
+    "reason": "Fixture uses resolved Java executable and a constant argv, shell=False."
+  },
+  {
+    "fingerprint": "6d69a76f7b0cbc8122fca5106fb724a9367ee58bf261abd32384a7107149a85f",
+    "file": "tests/ru/hse/client/TestServerClientSystem.py",
+    "rule": "B101",
+    "code": "85         # assert\n86         assert account is not None\n87         assert account.active_session\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "4929580a05dbcaac2307b91e96580b8fa20707c7932c6b8f4e866fa1beec223e",
+    "file": "tests/ru/hse/client/TestServerClientSystem.py",
+    "rule": "B101",
+    "code": "86         assert account is not None\n87         assert account.active_session\n88 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "6d69a76f7b0cbc8122fca5106fb724a9367ee58bf261abd32384a7107149a85f",
+    "file": "tests/ru/hse/client/TestServerClientSystem.py",
+    "rule": "B101",
+    "code": "101         # assert\n102         assert account is not None\n103         assert account.active_session\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "4929580a05dbcaac2307b91e96580b8fa20707c7932c6b8f4e866fa1beec223e",
+    "file": "tests/ru/hse/client/TestServerClientSystem.py",
+    "rule": "B101",
+    "code": "102         assert account is not None\n103         assert account.active_session\n104 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "584665ce16fd72cebe215e67f232fa3532d6c7e97d0c4fb4365322f453af5ce2",
+    "file": "tests/ru/hse/client/TestServerClientSystem.py",
+    "rule": "B101",
+    "code": "110         try:\n111             assert account is not None\n112             assert self.client.deposit(account, 100.0) == 100.0\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "861b4f5e6d398fc2db14107a88c56e702a504e1b4b5f95c4004f314be38db584",
+    "file": "tests/ru/hse/client/TestServerClientSystem.py",
+    "rule": "B101",
+    "code": "111             assert account is not None\n112             assert self.client.deposit(account, 100.0) == 100.0\n113             assert self.client.withdraw(account, 40.0) == 60.0\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "39d9c3689ea4a9401f08a4f3866195ffb276dbc2f277768cd4d131ae2024fa57",
+    "file": "tests/ru/hse/client/TestServerClientSystem.py",
+    "rule": "B101",
+    "code": "112             assert self.client.deposit(account, 100.0) == 100.0\n113             assert self.client.withdraw(account, 40.0) == 60.0\n114             assert self.client.get_balance(account) == 60.0\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "5cb492376db1da196fedbb967fd718ecb735435d1540b76b48a718b6307906ae",
+    "file": "tests/ru/hse/client/TestServerClientSystem.py",
+    "rule": "B101",
+    "code": "113             assert self.client.withdraw(account, 40.0) == 60.0\n114             assert self.client.get_balance(account) == 60.0\n115         finally:\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "6deff6a2309f363d816c5a2f3f2308cb25cdfa5154c404998d0cd6ff552e813d",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B105",
+    "code": "19         correct_login = \"user\"\n20         correct_password = \"somePassword\"\n21         correct_session = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "220aae643e72201c953de6685ab02d81f309c0df7aa6f377e356aa10f0b2441d",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "34         # assert\n35         assert account is not None, \"Account is null after succeed login\"\n36         assert account.active_session == correct_session, \"Account session is incorrect\"\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "410ea188321f362de1a9bcbeb1ffc1aa0a0441b6c936d3f054a091bc0e3efe96",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "35         assert account is not None, \"Account is null after succeed login\"\n36         assert account.active_session == correct_session, \"Account session is incorrect\"\n37         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "98cb3264c702190a83f281ec89b16d8c1a6b3891d712258f54727eae19e56429",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "36         assert account.active_session == correct_session, \"Account session is incorrect\"\n37         assert (\n38             len(account_manager.get_exceptions()) == 0\n39         ), \"Exceptions should be empty after successful login\"\n40 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "4cb01804b689a686870e73555d944fc593c4ed620efd7b3e6c1950971128b6d5",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B105",
+    "code": "43         correct_login = \"user\"\n44         incorrect_password = \"wrongPassword\"  # Исправлено: должно отличаться от корректного пароля в коде Java (в оригинале оба были somePassword)\n45 \n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "8710605ccd74d00fdd6d8de2522298bc836706c5d83961c9ad1e94b17f92f18e",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "63         # assert\n64         assert (\n65             account is None\n66         ), \"Account is not null after login with invalid credentials\"\n67         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "2e6a5bc971ce7b051f942d4ee4862ab017702cfa299d041dfd55171d6d7c39e1",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "66         ), \"Account is not null after login with invalid credentials\"\n67         assert (\n68             len(exceptions) == 1\n69         ), \"AccountManager contains 0 or >1 exceptions after incorrect credentials login\"\n70 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "c5ce01bc01968f2a04e29eb514915662eb07f5bebcce672287817015303c0bf7",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "72             response = exc.response\n73             assert (\n74                 response.code == OperationResponse.NO_USER_INCORRECT_PASSWORD\n75             ), \"Response code is not INCORRECT CREDENTIALS after incorrect credentials call for login\"\n76             assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "9d093cf69edee49581a144c0352ec4037dcee30bcb7f61722adc9f962b14a089",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "75             ), \"Response code is not INCORRECT CREDENTIALS after incorrect credentials call for login\"\n76             assert (\n77                 response.body is None\n78             ), \"Response body is not null after incorrect credentials call of login\"\n79         else:\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "df5fb35f3c86c9fe184eb9e1befba5ae5b1a43bfe22b54c9c66f1862403dd708",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B105",
+    "code": "86         correct_login = \"user\"\n87         incorrect_password = \"somePassword\"\n88         correct_session = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "ccda011aab6522f05aabbe1dbd568f44882b9553f1a9e31f8edf4586fce3db24",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "103         # Asserts\n104         assert (\n105             account is None\n106         ), \"Account не должен быть создан при уже существующей авторизации\"\n107         assert len(exceptions) == 1, \"Количество ошибок должно быть ровно 1\"\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "4a288d0acfd728b98ff8b9d7f61b66fd453e19eeb98593f3e395ad4167a8e165",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "106         ), \"Account не должен быть создан при уже существующей авторизации\"\n107         assert len(exceptions) == 1, \"Количество ошибок должно быть ровно 1\"\n108         assert isinstance(\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "1d6a83e5609214db0159d0c725687195fd48b94b35f7939749f5824c0325ad19",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "107         assert len(exceptions) == 1, \"Количество ошибок должно быть ровно 1\"\n108         assert isinstance(\n109             exc, OperationException\n110         ), \"Исключение должно быть типа OperationException\"\n111         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "737579ad126e8318a77e8d89c96744fe191dc411b46ad59f43c3539a57b4a5c1",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "110         ), \"Исключение должно быть типа OperationException\"\n111         assert (\n112             exc.response.body == correct_session\n113         ), f\"Session_id в ответе отличается от {correct_session}\"\n114         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "6f3c553ab6a2d8451eaa502b3e006bb6c6391494ca969f939148f4352572a057",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "113         ), f\"Session_id в ответе отличается от {correct_session}\"\n114         assert (\n115             exc.response.code == OperationResponse.ALREADY_LOGGED\n116         ), \"Неверный код ошибки ALREADY_LOGGED\"\n117 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "df5fb35f3c86c9fe184eb9e1befba5ae5b1a43bfe22b54c9c66f1862403dd708",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B105",
+    "code": "120         correct_login = \"user\"\n121         incorrect_password = \"somePassword\"\n122         correct_session = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "fcd874d84b3d748b4bed1efc34c4545ee200e545850f8416707f37b3e2da39af",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "141         # Asserts аналогичны предыдущему тесту с поправкой на локальный кеш:\n142         assert (\n143             account is None\n144         ), \"Account is not null after already logged state from local cache for login\"\n145         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "a24dd6a434e59f59958a8f471764e7fb6bf16814eb50094446e00c2d1c7d6a36",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "144         ), \"Account is not null after already logged state from local cache for login\"\n145         assert (\n146             len(exceptions) == 1\n147         ), \"AccountManager contains 0 or >1 errors after already logged state from local cache for login\"\n148         assert isinstance(\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "de4af11678ff5691bd8b2dc4de722a8a0d0b43ce706937aea4888acdd00cbf6e",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "147         ), \"AccountManager contains 0 or >1 errors after already logged state from local cache for login\"\n148         assert isinstance(\n149             exc, OperationException\n150         ), \"Response is null after already logged state from local cache for login\"\n151         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "28c3bad2bece5bfb2e1068066a94b84d4e8319fb3bb2cd70ace4b3596e56967e",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "150         ), \"Response is null after already logged state from local cache for login\"\n151         assert (\n152             exc.response.body == correct_session\n153         ), \"Response body is equal to already logged session after already logged state from local cache for login\"\n154         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "e9fa87cd15921ed7219f431b41fd5e7b7bb87cb73e77ce9cceaad16df376deb6",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "153         ), \"Response body is equal to already logged session after already logged state from local cache for login\"\n154         assert (\n155             exc.response.code == OperationResponse.ALREADY_LOGGED\n156         ), \"Response code is not ALREADY LOGGED after already logged state from local cache for login\"\n157 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "6deff6a2309f363d816c5a2f3f2308cb25cdfa5154c404998d0cd6ff552e813d",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B105",
+    "code": "161         correct_login = \"user\"\n162         correct_password = \"somePassword\"\n163         correct_session = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "354fbc4fba34597bbd35bccb2fe823faa6445000bc5178a18c04ccdc810767e5",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "180         # assert\n181         assert (\n182             logout_result is True\n183         ), \"False returned after succeed call of logout on correct state and credentials\"\n184         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "ea9afd477c7555a2f951f0a86e57f1742dc26aa05c58c4b4050824010060ef30",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "183         ), \"False returned after succeed call of logout on correct state and credentials\"\n184         assert (\n185             len(account_manager.get_exceptions()) == 0\n186         ), \"Exceptions happens during succeed call of logout on correct state and credentials\"\n187 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "6deff6a2309f363d816c5a2f3f2308cb25cdfa5154c404998d0cd6ff552e813d",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B105",
+    "code": "190         correct_login = \"user\"\n191         correct_password = \"somePassword\"\n192         correct_session = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "d60f266445140388da19544a80a1050fa7a76ca2a2a4e554578329c9461b2f00",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "210         # assert\n211         assert (\n212             logout_result is False\n213         ), \"Logout result is true for not_logged code from remote server during logout\"\n214         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "560c98b5682e4db7d74294d9e233c29460b37cebe9b406d01732c3e5b157ce34",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "213         ), \"Logout result is true for not_logged code from remote server during logout\"\n214         assert (\n215             len(account_manager.get_exceptions()) == 1\n216         ), \"There are 0 or >1 exceptions for not_logged code from remote server during logout\"\n217         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "fa529bef4f761ff57f943a1e7a41f1b06655ebea9bce9d4589d4be5b7443841e",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "216         ), \"There are 0 or >1 exceptions for not_logged code from remote server during logout\"\n217         assert (\n218             exc.response is not None\n219         ), \"Response is null for not_logged code from remote server during logout\"\n220         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "9177cdc7d8284e403a6910f1fe59dd457b368126c3587141de9bec8cf4ee0042",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "219         ), \"Response is null for not_logged code from remote server during logout\"\n220         assert (\n221             exc.response.body is None\n222         ), \"Response body is null for NOT LOGGED not_logged code from remote server during logout\"\n223         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "5cd21a2dea76baa10b068f0d80b1470a5899e968456c7916d8d03cf07d55865f",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "222         ), \"Response body is null for NOT LOGGED not_logged code from remote server during logout\"\n223         assert (\n224             exc.response.code == OperationResponse.NOT_LOGGED\n225         ), \"Response code is not NOT LOGGED not_logged code from remote server during logout\"\n226 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "6deff6a2309f363d816c5a2f3f2308cb25cdfa5154c404998d0cd6ff552e813d",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B105",
+    "code": "229         correct_login = \"user\"\n230         correct_password = \"somePassword\"\n231         correct_session = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "4dc695b0eff6be7d3c539c8536213c3e0d3ce82065cf5340635ebdb2bae7df01",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "250         # assert\n251         assert (\n252             logout_result is False\n253         ), \"Logout result is true for logout call with no account in cache\"\n254         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "c2f82579fd2925d8d499b0d8ac3a7d059fe98b84947b088d8c7b95bbd2a252a2",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "253         ), \"Logout result is true for logout call with no account in cache\"\n254         assert (\n255             len(account_manager.get_exceptions()) == 1\n256         ), \"There are 0 or >1 exceptions for logout call with no account in cache\"\n257         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "95bada0f3263035c7541f70fe7c9357fa41e3a33a04e150ad5a86c7dc4004881",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "256         ), \"There are 0 or >1 exceptions for logout call with no account in cache\"\n257         assert (\n258             exc.response is not None\n259         ), \"Response is null for logout call with no account in cache\"\n260         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "e1af8d31619623a7ac8904a395913e0e9039e8ab354e2cf860022bb7194a44ed",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "259         ), \"Response is null for logout call with no account in cache\"\n260         assert (\n261             exc.response.body is None\n262         ), \"Response body is not null for logout call with no account in cache\"\n263         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "e15aa91b798a15e3293bb148ebeb684e6079df9edc6b413eda502abd76363875",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "262         ), \"Response body is not null for logout call with no account in cache\"\n263         assert (\n264             exc.response.code == OperationResponse.NOT_LOGGED\n265         ), \"Response code is not NOT LOGGED for logout call with no account in cache\"\n266 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "a25d816c926db7fbd54b48e0f49ce913f862f7aa7f32c652a295e619a74a9420",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "276         exc = excinfo.value\n277         assert (\n278             exc is not None\n279         ), \"Exception is null after account manager init with first null argument\"\n280         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "eeccc7e84c98072c2ac13a891df9458ab33ba88b0648f64e9b021ee9f65afa22",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "279         ), \"Exception is null after account manager init with first null argument\"\n280         assert (\n281             exc.response is not None\n282         ), \"Exception response is null after account manager init with first null argument\"\n283         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "f6fa7b65ba51fdfb1724e359cc48e95ec2d30921f69b7350558aa1fc20798473",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "282         ), \"Exception response is null after account manager init with first null argument\"\n283         assert (\n284             exc.response.code == OperationResponse.NULL_ARGUMENT\n285         ), \"Exception response code is not NULL ARGUMENT after account manager init with first null argument\"\n286         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "8202092a72bb29a441ca5bf8a121decc99e9bd0144371a7e30901b4b290d5b08",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "285         ), \"Exception response code is not NULL ARGUMENT after account manager init with first null argument\"\n286         assert (\n287             exc.response.body is None\n288         ), \"Exception response body is not null after account manager init with first null argument\"\n289 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "61dab8189497ff56d850cdf9adb93788b8eb362f87ba4232511dcf0486ec3777",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "296         exc = excinfo.value\n297         assert (\n298             exc is not None\n299         ), \"Exception is null after account manager init with second null argument\"\n300         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "fac9bdb1c080794d807978487768dd8abeffa84990a5789c727937da50ef27a8",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "299         ), \"Exception is null after account manager init with second null argument\"\n300         assert (\n301             exc.response is not None\n302         ), \"Exception response is null after account manager init with second null argument\"\n303         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "e6de5c05c10c8444d78cae466a76a7987f86dd3f6f15d18a636a83a27067dc78",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "302         ), \"Exception response is null after account manager init with second null argument\"\n303         assert (\n304             exc.response.code == OperationResponse.NULL_ARGUMENT\n305         ), \"Exception response code is not NULL ARGUMENT after account manager init with second null argument\"\n306         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "7304ddd8558f31d446247053c981ec8d768f213f2994ff93615004835cef5cbc",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "305         ), \"Exception response code is not NULL ARGUMENT after account manager init with second null argument\"\n306         assert (\n307             exc.response.body is None\n308         ), \"Exception response body is not null after account manager init with second null argument\"\n309 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "29ceb4a18afa10bb24de160bdaaa28b2d63890c6ce8bce479ef94424c08005ad",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "316         exc = excinfo.value\n317         assert (\n318             exc is not None\n319         ), \"Exception is null after account manager init with both null arguments\"\n320         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "1bee241f0972bea707d95ba7beade1e8e9e866d1e9fcaa7863331abf777f7b65",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "319         ), \"Exception is null after account manager init with both null arguments\"\n320         assert (\n321             exc.response is not None\n322         ), \"Exception response is null after account manager init with both null arguments\"\n323         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "b891465eb9b97d8b0628d84a8f394ec36e2e3a8a0da0ccd80627d3ee42b6d9e7",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "322         ), \"Exception response is null after account manager init with both null arguments\"\n323         assert (\n324             exc.response.code == OperationResponse.NULL_ARGUMENT\n325         ), \"Exception response code is not NULL ARGUMENT after account manager init with both null arguments\"\n326         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "f0ef04425360aedda5582f2de16844028f474ce3a5680c5489bc0387273d4f34",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "325         ), \"Exception response code is not NULL ARGUMENT after account manager init with both null arguments\"\n326         assert (\n327             exc.response.body is None\n328         ), \"Exception response body is not null after account manager init with both null arguments\"\n329 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "fa4df544602b28bb86f38171903f8f04e4e52c52ffe598ad8024b4af72e4b133",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "342         # Assert\n343         assert (\n344             account is None\n345         ), \"Account is not null after login call with first null argument\"\n346         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "525b41ebf2683300320d32c4d186e1b969795498778f042382d79461e9a6c408",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "345         ), \"Account is not null after login call with first null argument\"\n346         assert (\n347             len(exceptions) == 1\n348         ), \"There are 0 or >1 exceptions after login call with first null argument\"\n349         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "eb145f411857b20d5ad322bceb774945422c745ed85ec92829a3f33402b080fa",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "348         ), \"There are 0 or >1 exceptions after login call with first null argument\"\n349         assert (\n350             exc.response is not None\n351         ), \"Exception response is null after login call with first null argument\"\n352         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "6e840fccaad3b4b093be9169f06b429595b22199dbcc18ad557de294672aaf5d",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "351         ), \"Exception response is null after login call with first null argument\"\n352         assert (\n353             exc.response.code == OperationResponse.NULL_ARGUMENT\n354         ), \"Exception response code is not NULL ARGUMENT after login call with first null argument\"\n355         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "32350f0df380c8be065d7b4d809cb24f9c995ded7258d5ddfdc2c1645095d0c3",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "354         ), \"Exception response code is not NULL ARGUMENT after login call with first null argument\"\n355         assert (\n356             exc.response.body is None\n357         ), \"Exception response body is not null after login call with first null argument\"\n358 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "b7a47a8425ee951006bfdb344f0cbe9ee9c804aec09f9335a99c8273c52348b1",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "368         # assert\n369         assert (\n370             account is None\n371         ), \"Account is not null after login call with second null argument\"\n372         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "205332a098fc781ab7b7dff5982c0088b78047b943c249b64c54d57306528410",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "371         ), \"Account is not null after login call with second null argument\"\n372         assert (\n373             len(exceptions) == 1\n374         ), \"There are 0 or >1 exceptions after login call with second null argument\"\n375         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "1705276e9e211a665119b7595c5b98da37f65ccd35627a6c94b16c18527595e1",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "374         ), \"There are 0 or >1 exceptions after login call with second null argument\"\n375         assert (\n376             exc.response is not None\n377         ), \"Exception response is null after login call with second null argument\"\n378         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "d54d0eb15b69d549220d099a9aac52e6b03a2d87ccec81d0059d55cb763c2f67",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "377         ), \"Exception response is null after login call with second null argument\"\n378         assert (\n379             exc.response.code == OperationResponse.NULL_ARGUMENT\n380         ), \"Exception response code is not NULL ARGUMENT after login call with second null argument\"\n381         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "9d48e103486d840467cfc954bea8e9dc1cab8e7a90a7ed5173a1a77b40417ef9",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "380         ), \"Exception response code is not NULL ARGUMENT after login call with second null argument\"\n381         assert (\n382             exc.response.body is None\n383         ), \"Exception response body is not null after login call with second null argument\"\n384 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "d3a553b10c724571f29991a172c8d0aeace3f7b1e054b34967f465f32e30a114",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "394         # assert\n395         assert (\n396             not logout_result\n397         ), \"Logout result is true after logout call with null argument\"\n398         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "1f7d72f407920da2d29ebc67da92a0b373f85d1a8a2ae8eec841d3a4d2e3171d",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "397         ), \"Logout result is true after logout call with null argument\"\n398         assert (\n399             len(exceptions) == 1\n400         ), \"There are 0 or >1 exceptions after logout call with null argument\"\n401         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "724066637f1d138afe1586ad249c4546efb8123e0bf60c43663fb78ea5cffb96",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "400         ), \"There are 0 or >1 exceptions after logout call with null argument\"\n401         assert (\n402             exc.response is not None\n403         ), \"Exception response is null after logout call with null argument\"\n404         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "0878e4c2892c4bf79a26b519bde328464579eae01f8df385ff9e6f19eea839b3",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "403         ), \"Exception response is null after logout call with null argument\"\n404         assert (\n405             exc.response.code == OperationResponse.NULL_ARGUMENT\n406         ), \"Exception response code is not NULL ARGUMENT after logout call with null argument\"\n407         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "a48cd8c61e12ab2ef30ce29dfe9a0debaccfbd4bb1105f5339d7a1e99f88cd31",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "406         ), \"Exception response code is not NULL ARGUMENT after logout call with null argument\"\n407         assert (\n408             exc.response.body is None\n409         ), \"Exception response body is not null after logout call with null argument\"\n410 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "6deff6a2309f363d816c5a2f3f2308cb25cdfa5154c404998d0cd6ff552e813d",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B105",
+    "code": "413         correct_login = \"user\"\n414         correct_password = \"somePassword\"\n415         correct_session = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "e7a29edf5c5b18e753c6cac039cea0fdbecf79c9f98e2de3562a3fa58ff7f6d7",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "437         # assert\n438         assert (\n439             not logout_result\n440         ), \"logout result is true for logout call with server answer INCORRECT SESSION\"\n441         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "5f4ab6e3bad910907743a6735d31fce3b1012397f0ffd3ff4dbeb9470a0ef6cc",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "440         ), \"logout result is true for logout call with server answer INCORRECT SESSION\"\n441         assert (\n442             len(exceptions) == 1\n443         ), \"There are 0 or >1 exceptions for logout call with server answer INCORRECT SESSION\"\n444         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "5fb6ebc59049816adae4214de2326bf22f0208326daa2f5086e868fa59a0e6a0",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "443         ), \"There are 0 or >1 exceptions for logout call with server answer INCORRECT SESSION\"\n444         assert (\n445             exc.response is not None\n446         ), \"Exception response is null for logout call with server answer INCORRECT SESSION\"\n447         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "97734f18a0e0dee63c1ef4a2233f9ed4dd9352e8cc11ee7556ac341e4445f2fa",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "446         ), \"Exception response is null for logout call with server answer INCORRECT SESSION\"\n447         assert (\n448             exc.response.code == OperationResponse.INCORRECT_SESSION\n449         ), \"Exception response code is not INCORRECT SESSION for logout call with server answer INCORRECT SESSION\"\n450         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "b6cb6eaa3d23fb1373cd8e2e71edd1f5dde135ab4c2bea3db3435a69c3d1f26c",
+    "file": "tests/ru/hse/client/TestServerlessAccountManagerAuth.py",
+    "rule": "B101",
+    "code": "449         ), \"Exception response code is not INCORRECT SESSION for logout call with server answer INCORRECT SESSION\"\n450         assert (\n451             exc.response.body is None\n452         ), \"Exception response body is not null for logout call with server answer INCORRECT SESSION\"\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "37a3b58f581c0b40bf0acd6aef968b2a5f7afceeaba774e5f7cbd7b69c3c35e7",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "26         # assert\n27         assert (\n28             response is not None\n29         ), \"Deposit function return is null for connection error\"\n30         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "b4c6d894843bbdfe03c7a04769b393745ded270d425055895a4d2281f58e69bc",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "29         ), \"Deposit function return is null for connection error\"\n30         assert (\n31             response.code == OperationResponse.CONNECTION_ERROR\n32         ), \"Error code incorrect during deposit\"\n33         assert response.body is None, \"Body should be null for connection error\"\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "30d5d0dffe13d6b684ff6cbe4e2eeb7ebaec5830bd2e3730766299b3235a53be",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "32         ), \"Error code incorrect during deposit\"\n33         assert response.body is None, \"Body should be null for connection error\"\n34 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "928bd6ab1ea521bb5f8c45691808b16ccbf8965d7bde9f6d47fd0f29463ac5e4",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "56         # assert\n57         assert response is not None, \"Response is null for correct deposit\"\n58         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "9e783f0ab8eed7edd52a1f04b73c0373a98d73b21c08b819101f20531ec7af6d",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "57         assert response is not None, \"Response is null for correct deposit\"\n58         assert (\n59             response.code == OperationResponse.SUCCEED\n60         ), \"Response code is not succeed for correct deposit\"\n61         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "d9db32ac167c35efdc7fef48e1eabb2a69aa34b86369e96d6c71e7957506ed09",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "60         ), \"Response code is not succeed for correct deposit\"\n61         assert (\n62             response.body is not None\n63         ), \"Response data field is null for correct deposit\"\n64         assert isinstance(\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "5903dd930145195d55a8d299c5b4f7ad90053eddc41394a7a9a6d24af8e72ac7",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "63         ), \"Response data field is null for correct deposit\"\n64         assert isinstance(\n65             response.body, float\n66         ), \"Response data field value has incorrect type for correct deposit\"\n67         assert math.isclose(\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "a193eecb4733210dccdb098a344c71e010bc45101b64bbd0bd9790175b08d743",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "66         ), \"Response data field value has incorrect type for correct deposit\"\n67         assert math.isclose(\n68             response.body, delta_correct, rel_tol=1e-3\n69         ), \"Returned balance after correct deposit is not equal to value added by deposit\"\n70 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "6136a500331a8aa9fcf2886e45cc0c8177979800d0e7aa7837afb456ba38caf1",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "98         code_message = OperationResponse.code_to_error_message(exception_code)\n99         assert (\n100             response is not None\n101         ), f\"Response is null on deposit with system code({code_message})\"\n102         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "3e6c4c139ef6da1a67f3554ab1be811826af2e9d6dab7abf8f36106c19445a65",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "101         ), f\"Response is null on deposit with system code({code_message})\"\n102         assert (\n103             response.code == exception_code\n104         ), f\"Response return value is not expected system code for incorrect deposit ({code_message})\"\n105         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "f034bfe051a51ca65798dfd1290659803e77ac2d697161a6bf8b9df9d4a62ae5",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "104         ), f\"Response return value is not expected system code for incorrect deposit ({code_message})\"\n105         assert (\n106             response.body is None\n107         ), f\"Reponse data field is not null for server code where it needs to be so({code_message})\"\n108 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "ae52b265154c9519b8ec6f7cc3369c5a0eb66ee4e4c793b7a7fd8d2176d13c33",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "120         # assert\n121         assert (\n122             response is not None\n123         ), \"Response is not null for withdraw on not connected account\"\n124         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "5149b03361ead2d659569ee5d8db5145198bb903bc827dc2a677e836dde71c98",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "123         ), \"Response is not null for withdraw on not connected account\"\n124         assert (\n125             response.code == OperationResponse.CONNECTION_ERROR\n126         ), \"Response code is not connection error for not connected account and withdraw call\"\n127         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "2e697c90228a1627af1b47474de193f2addaa8aee761b35748e4e92a2900b766",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "126         ), \"Response code is not connection error for not connected account and withdraw call\"\n127         assert (\n128             response.body is None\n129         ), \"Response code is not null for withdraw on not connected account\"\n130 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "16d342d2f9459aa55eb8924b2cb9bb8ba1c2bc19c609bcc740546616e1ca5edd",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "151         # Assert\n152         assert response is not None, \"Response is null for too-much call on withdraw\"\n153         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "935d9441055310704a097d2c19ca6ab3803bb6efebef2e218b36cb5f595ba9b7",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "152         assert response is not None, \"Response is null for too-much call on withdraw\"\n153         assert (\n154             response.code == OperationResponse.NO_MONEY\n155         ), \"Response code is not NO_MONEY for too-much withdraw call\"\n156         assert math.isclose(\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "fcf9f9502b71c33909f4a4cc9dc29a03ac60324e400a4a12384c9e61ea3be63a",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "155         ), \"Response code is not NO_MONEY for too-much withdraw call\"\n156         assert math.isclose(\n157             response.body, init_balance, rel_tol=1e-3\n158         ), \"Response data is not a start balance for NO_MONEY on too-much withdraw\"\n159 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "8d7bb8b68c720fd9c460563cc83ed68c5a6e836aab97d331019192e85528e665",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "187         # assert\n188         assert response is not None, \"Response is null for correct withdraw\"\n189         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "9f8b56aefddc1e695e849a7ae6bd3979d2e5d7c71146a4989124a1d07325d245",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "188         assert response is not None, \"Response is null for correct withdraw\"\n189         assert (\n190             response.code == OperationResponse.SUCCEED\n191         ), \"Response code is not Succeed for correct withdraw\"\n192         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "3d8de1d9abd929ddb764c2d362b6af139cd8b41b80674bed547fd93c9bfcd36b",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "191         ), \"Response code is not Succeed for correct withdraw\"\n192         assert (\n193             response.body is not None\n194         ), \"Response data is null when it needs to be not-null for correct withdraw\"\n195         assert isinstance(\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "a63df5d68168ab680a40a36667ecffb0e56567583be6db718a52abef4548eb0e",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "194         ), \"Response data is null when it needs to be not-null for correct withdraw\"\n195         assert isinstance(\n196             response.body, float\n197         ), \"Response data type is not Double as expected for correct withdraw\"\n198         assert math.isclose(\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "f9882cdb83b340f7abbd78d899875bf617f2590064574d3e5229dece9ea1f341",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "197         ), \"Response data type is not Double as expected for correct withdraw\"\n198         assert math.isclose(\n199             response.body, delta_correct_deposit - delta_correct_withdraw, rel_tol=1e-3\n200         ), \"Withdraw result is not equal to deposit-withdraw for correct withdraw\"\n201 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "47319cc898053921d79521eb779ed996e570ebe394f2aa4caefc74d1c52e2073",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "228         # assert\n229         assert (\n230             response is not None\n231         ), f\"Response is null for withdraw with server code ({OperationResponse.code_to_error_message(exception_code)})\"\n232         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "df09b18e672d793b64fc63139681d5eb855d91ac3ff6354001342a89dcc51b68",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "231         ), f\"Response is null for withdraw with server code ({OperationResponse.code_to_error_message(exception_code)})\"\n232         assert (\n233             response.code == exception_code\n234         ), f\"Response code is not equal to server code for withdraw with server code ({OperationResponse.code_to_error_message(exception_code)})\"\n235         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "c4a912c019ff353949973b7719ef97b1ef649b36d1de69842f49117761d68857",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "234         ), f\"Response code is not equal to server code for withdraw with server code ({OperationResponse.code_to_error_message(exception_code)})\"\n235         assert (\n236             response.body is None\n237         ), f\"Withdraw result body not null for server code {OperationResponse.code_to_error_message(exception_code)}\"\n238 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "712d86edf54e43d763c340d925295611bf926265ec1f8f3ccac506ff55bf1609",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "249         # assert\n250         assert (\n251             response is not None\n252         ), \"Response is null for getBalance on not connected account\"\n253         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "bf8b0168118c0a8ad4bdf527c604e8abacf6c0fe9047258321ae708cd50e156f",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "252         ), \"Response is null for getBalance on not connected account\"\n253         assert (\n254             response.code == OperationResponse.CONNECTION_ERROR\n255         ), f\"Expected CONNECTION_ERROR but got Connection error in getBalance test\"\n256         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "7d5151351a58996e79bfefb4478f908f8ba148d40a3c77cf8f608f66479e030d",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "255         ), f\"Expected CONNECTION_ERROR but got Connection error in getBalance test\"\n256         assert (\n257             response.body is None\n258         ), \"Response data body should be None when no dataSource initialized\"\n259 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "3adc5c1480a3398ae54559112767f105d04a9d0a8cb459769df1986bd98ec53d",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "278 \n279         assert response is not None, \"Response is null for correct getBalance\"\n280         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "5aa8a7747ea3e8ca14a4751c0662ec2b508c02a699850a877c38a4f4ae4c1c85",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "279         assert response is not None, \"Response is null for correct getBalance\"\n280         assert (\n281             response.code == OperationResponse.SUCCEED\n282         ), \"Response code is not succeed for correct getBalance\"\n283         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "5e182f105e53f4924713e0be95caf0828ef3ebebcb07a10c68a1b23496f3da33",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "282         ), \"Response code is not succeed for correct getBalance\"\n283         assert (\n284             response.body is not None\n285         ), \"Response data is null where it needs to be not null for correct getBalance\"\n286         assert isinstance(\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "c3d2f26108ea2b2ea28092330e54dd31078a325b6db942de9d321b7f9822b6ed",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "285         ), \"Response data is null where it needs to be not null for correct getBalance\"\n286         assert isinstance(\n287             response.body, float\n288         ), \"Response data have incorrect type for correct getBalance\"\n289         assert math.isclose(\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "9bb2e8e86e61b3dbfef50006a290d4531e389adb34230a68ffab5cea7308fcff",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "288         ), \"Response data have incorrect type for correct getBalance\"\n289         assert math.isclose(\n290             response.body, init_balance, rel_tol=1e-3\n291         ), \"Response data is not equal to balance according to correct getBalance\"\n292 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "9d9d596061a6bd46a3d087d1cb21dfa5df85c9e2d7b98ac9de44f7fde1d19f51",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "320         # assert\n321         assert (\n322             response is not None\n323         ), f\"Response is null for getBalance with server code {OperationResponse.code_to_error_message(exception_code)}\"\n324         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "0108b8572ce167d8f957bfea93f55eac6595971cf42328443e94724824942095",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "323         ), f\"Response is null for getBalance with server code {OperationResponse.code_to_error_message(exception_code)}\"\n324         assert (\n325             response.code == exception_code\n326         ), f\"Response code is not equal to server code for getBalance with server code ({OperationResponse.code_to_error_message(exception_code)})\"\n327         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "3bce4abc09c844701c33538b2fc8addb0254fd4e89be4bfe832c65915ed3b510",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "326         ), f\"Response code is not equal to server code for getBalance with server code ({OperationResponse.code_to_error_message(exception_code)})\"\n327         assert (\n328             response.body is None\n329         ), f\"Response data is not null for getBalance with server code ({OperationResponse.code_to_error_message(exception_code)})\"\n330 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "5b23e0b13a835e08569107bf4180b0e6c7aef33353e5a13bb714c962257a42f4",
+    "file": "tests/ru/hse/client/TestServerlessAccountModuleData.py",
+    "rule": "B101",
+    "code": "338         # assert\n339         assert (\n340             correct_login == account.get_login()\n341         ), \"account login is not equal to passed throw constructor\"\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "6eb79d9a21c93e8c3ff86c53e0abdae50f1171086b4e301d3401bba4996f1584",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B105",
+    "code": "20         correct_login = \"someLogin\"\n21         correct_password = \"somePassword\"\n22         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "cb3aa3c7d07d48203a83ac7dd983678cfef6eef87e9d8d005b7d7af0e83ed876",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B101",
+    "code": "35         # assert\n36         assert account is not None, \"Account is null after succeed login\"\n37         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "937d4414b896348da4a6ae5713286e283d6b1b7b53479baee77b96f8940e5bb6",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B101",
+    "code": "36         assert account is not None, \"Account is null after succeed login\"\n37         assert (\n38             account.active_session == session_id\n39         ), \"Active session incorrect after correct login\"\n40 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "6eb79d9a21c93e8c3ff86c53e0abdae50f1171086b4e301d3401bba4996f1584",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B105",
+    "code": "51         correct_login = \"someLogin\"\n52         correct_password = \"somePassword\"\n53         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "71d0576a1b5288a94619a4e9d66b7ee94d770648775f9e7ebbaa52bd5448ee54",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B101",
+    "code": "69         # assert\n70         assert (\n71             excinfo.value.response.code == exception_code\n72         ), \"Exception code is not relevant to server answer\"\n73 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "6eb79d9a21c93e8c3ff86c53e0abdae50f1171086b4e301d3401bba4996f1584",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B105",
+    "code": "76         correct_login = \"someLogin\"\n77         correct_password = \"somePassword\"\n78         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "b113a80f7c756fed85d9f4fd84510d961d501496e268a78c2d4668a574a11c4c",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B101",
+    "code": "99         # assert\n100         assert (\n101             a is not None\n102         ), \"Login - logout - login sequence needs to be succeed but it is not\"\n103 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "6eb79d9a21c93e8c3ff86c53e0abdae50f1171086b4e301d3401bba4996f1584",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B105",
+    "code": "106         correct_login = \"someLogin\"\n107         correct_password = \"somePassword\"\n108         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "d0bd2e16dafec3c342dc52d3285087e2832f613f79db218b112968125d91d12f",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B101",
+    "code": "129         exc = excinfo.value\n130         assert (\n131             exc.response.code == OperationResponse.ALREADY_LOGGED\n132         ), \"Logout failed after succeed local login\"\n133 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "6eb79d9a21c93e8c3ff86c53e0abdae50f1171086b4e301d3401bba4996f1584",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B105",
+    "code": "137         correct_login = \"someLogin\"\n138         correct_password = \"somePassword\"\n139         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "4a951bc8987252eb7429d0fb6299ddfc772d439a993737e8a02f07b79c839a42",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B101",
+    "code": "159         # assert\n160         assert (\n161             exc is not None\n162         ), \"server returned not logged logout is not resulted by non-empty exeption\"\n163         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "abb5d6e65a5080ce3dd9655a87a87c803bbefd53cb1f7ec70bec505160829e4b",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B101",
+    "code": "162         ), \"server returned not logged logout is not resulted by non-empty exeption\"\n163         assert (\n164             exc.response is not None\n165         ), \"server returned not logged logout causes null response\"\n166         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "b88ecde9e705dfbaa2f31b2743fe20e40b78f829e705271bf70bbfdcf0fc8c0c",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B101",
+    "code": "165         ), \"server returned not logged logout causes null response\"\n166         assert (\n167             exc.response.code == OperationResponse.NOT_LOGGED\n168         ), \"server returned not logged logout causes non NOT LOGGER return code\"\n169 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "6eb79d9a21c93e8c3ff86c53e0abdae50f1171086b4e301d3401bba4996f1584",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B105",
+    "code": "172         correct_login = \"someLogin\"\n173         correct_password = \"somePassword\"\n174         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "0a28b1568ecf6893f3deb1ee6d52b196676c7dddc95dcf1f6f0ee452808c0ef8",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B101",
+    "code": "185         exc = exc_info.value\n186         assert (\n187             exc is not None\n188         ), \"not logged logout is not resulted by non-empty exeption\"\n189         assert exc.response is not None, \"not logged logout causes null response\"\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "502ebd009b4c30271b902b1112c4fa73868e324cce7135b676389dfdf802abae",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B101",
+    "code": "188         ), \"not logged logout is not resulted by non-empty exeption\"\n189         assert exc.response is not None, \"not logged logout causes null response\"\n190         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "f1eeec74379a6c6acb2cfc951df1cd1c3b611bce744471af91204c926f4fb7bf",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B101",
+    "code": "189         assert exc.response is not None, \"not logged logout causes null response\"\n190         assert (\n191             exc.response.code == OperationResponse.NOT_LOGGED\n192         ), \"not logged logout causes non NOT LOGGER return code\"\n193 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "6eb79d9a21c93e8c3ff86c53e0abdae50f1171086b4e301d3401bba4996f1584",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B105",
+    "code": "196         correct_login = \"someLogin\"\n197         correct_password = \"somePassword\"\n198         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "1f84659c4f8e3903300745da930377f3188ad7d11c7a418a071cb230df82b4b7",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B101",
+    "code": "215         # assert\n216         assert result is True, \"Logout not succeed but it tends to be so\"\n217 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "6eb79d9a21c93e8c3ff86c53e0abdae50f1171086b4e301d3401bba4996f1584",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B105",
+    "code": "227         correct_login = \"someLogin\"\n228         correct_password = \"somePassword\"\n229         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "6bdff6408d59461fd906a4c179e0fc6e20d08ad677f0fff163571f9b3faffab0",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B101",
+    "code": "248         exc = exc_info.value\n249         assert (\n250             exc.response is not None\n251         ), \"Exception responce object is null after incorrect login\"\n252         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "f139f1bee9c78c35cd0987aa2f3cafaaea95288b93917b3a30664af3baf09a53",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B101",
+    "code": "251         ), \"Exception responce object is null after incorrect login\"\n252         assert (\n253             exc.response.code == exception_code\n254         ), \"Exception code is not relevant to server answer\"\n255 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "6eb79d9a21c93e8c3ff86c53e0abdae50f1171086b4e301d3401bba4996f1584",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B105",
+    "code": "258         correct_login = \"someLogin\"\n259         correct_password = \"somePassword\"\n260         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "d7c0da770cdcd5166616a758be03bc06548377f726d96bdaf7ed7853b1e8e901",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B101",
+    "code": "282         # assert\n283         assert (\n284             exc is not None\n285         ), \"second attempt logout is not resulted by non-empty exeption\"\n286         assert exc.response is not None, \"second attempt logout causes null response\"\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "daba634754eba93375ab954798aff1127215444c81ad8ecfa1a66cf8d38cac64",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B101",
+    "code": "285         ), \"second attempt logout is not resulted by non-empty exeption\"\n286         assert exc.response is not None, \"second attempt logout causes null response\"\n287         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "355d1485da24ce4a5431567761b491042c25c0dfcf08d4d6436329fbc539210d",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationAuth.py",
+    "rule": "B101",
+    "code": "286         assert exc.response is not None, \"second attempt logout causes null response\"\n287         assert (\n288             exc.response.code == OperationResponse.NOT_LOGGED\n289         ), \"second attempt logout causes non NOT LOGGER return code\"\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "76f31317536a56c2c92861a61ba4469fae572e6172e4ffa0fe0ee5065157f376",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B105",
+    "code": "19         correct_login = \"someLogin\"\n20         correct_password = \"somePassword\"\n21         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "b7a4be2fb6f4bdae184ee037ffce7dee959dffafb816a3e393feb561122ce9e4",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B101",
+    "code": "41         # assert (сохраняем оригинальный текст)\n42         assert start_balance == ret_balance, \"Start balance not equal to expected one\"\n43 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "76f31317536a56c2c92861a61ba4469fae572e6172e4ffa0fe0ee5065157f376",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B105",
+    "code": "46         correct_login = \"someLogin\"\n47         correct_password = \"somePassword\"\n48         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "6458e616423d2831cfaece12e3b542fd348dff0ede77eee3f67529473acceea9",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B101",
+    "code": "76         # assert (сохраняем оригинальный текст)\n77         assert (\n78             exc.response is not None\n79         ), \"Exception responce is null during incorrect getBalance\"\n80         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "99876318594c22bc0004da6aa749045c11203cca514cd605e1bdb91a52cf1092",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B101",
+    "code": "79         ), \"Exception responce is null during incorrect getBalance\"\n80         assert (\n81             exc.response.code == OperationResponse.NOT_LOGGED\n82         ), \"Exception code is not relevant to server answer during incorrect getBalance\"\n83 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "76f31317536a56c2c92861a61ba4469fae572e6172e4ffa0fe0ee5065157f376",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B105",
+    "code": "94         correct_login = \"someLogin\"\n95         correct_password = \"somePassword\"\n96         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "22b01efadf28f955f294bc36176d66cc9ce5b2b8bb4db0aeac5a03fb96e944ef",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B101",
+    "code": "123         )  # сохраняем оригинальное имя метода codeToErrorMessage как есть\n124         assert (\n125             exc.response is not None\n126         ), f\"Exception responce is null during exceptio({error_message}) on getBalance\"\n127         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "b53d2e1851b78bd1b0784b57ae5fa3d046ea7749a59d05a63ab1e21f19a769c8",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B101",
+    "code": "126         ), f\"Exception responce is null during exceptio({error_message}) on getBalance\"\n127         assert (\n128             exc.response.code == exception_code\n129         ), f\"Exception code is not relevant to server answer during exceptio({error_message}) on getBalance\"\n130 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "76f31317536a56c2c92861a61ba4469fae572e6172e4ffa0fe0ee5065157f376",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B105",
+    "code": "133         correct_login = \"someLogin\"\n134         correct_password = \"somePassword\"\n135         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "2536daa5b3fb30e437e0107371b6a3627d519b1ebfbfdc265251a0fb81e99202",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B101",
+    "code": "153         # assert\n154         assert (\n155             ret_balance == delta_correct_deposit\n156         ), \"returned balance after correct deposit not equal to expected one\"\n157 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "76f31317536a56c2c92861a61ba4469fae572e6172e4ffa0fe0ee5065157f376",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B105",
+    "code": "160         correct_login = \"someLogin\"\n161         correct_password = \"somePassword\"\n162         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "36d4dc8c65d3928c26a00ca2ec5b05cca9ae1da385c5dad2a4b021047be289e4",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B101",
+    "code": "184         # assert\n185         assert (\n186             ret_balance == delta_correct_deposit\n187         ), \"getBalance after correct deposit not equal to expected one\"\n188 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "76f31317536a56c2c92861a61ba4469fae572e6172e4ffa0fe0ee5065157f376",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B105",
+    "code": "191         correct_login = \"someLogin\"\n192         correct_password = \"somePassword\"\n193         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "dc7f0ab5855aaf0a9a678aff5c683ade0361465beff756ce18e4d11cde37e3f9",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B101",
+    "code": "222         # assert\n223         assert (\n224             exc.response is not None\n225         ), \"Exception responce is null for exception on incorrect deposit\"\n226         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "e15deaf2620e0c65d811638982475f27231cdd999042c13915fe3a671ab27357",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B101",
+    "code": "225         ), \"Exception responce is null for exception on incorrect deposit\"\n226         assert (\n227             exc.response.code == OperationResponse.NOT_LOGGED\n228         ), \"Exception code is not relevant to server answer for exception on incorrect deposit\"\n229 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "76f31317536a56c2c92861a61ba4469fae572e6172e4ffa0fe0ee5065157f376",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B105",
+    "code": "232         correct_login = \"someLogin\"\n233         correct_password = \"somePassword\"\n234         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "7e03dc1b148a91cecd6aa07d043b8b5cf976c41062c6e0bfae65292867f9bb5a",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B101",
+    "code": "270         # assert\n271         assert (\n272             start_balance == balance_after\n273         ), \"After not logged deposit balance was changed\"\n274 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "76f31317536a56c2c92861a61ba4469fae572e6172e4ffa0fe0ee5065157f376",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B105",
+    "code": "285         correct_login = \"someLogin\"\n286         correct_password = \"somePassword\"\n287         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "d469c204ba79af785db6bae3e05e221779fabfab56c66cbb8bd9783eb1dbb5ec",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B101",
+    "code": "307         # assert\n308         assert (\n309             exception_code == exc.response.code\n310         ), \"Exception code is not relevant to server answer\"\n311 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "76f31317536a56c2c92861a61ba4469fae572e6172e4ffa0fe0ee5065157f376",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B105",
+    "code": "322         correct_login = \"someLogin\"\n323         correct_password = \"somePassword\"\n324         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "965b3823bff409ba5c153b9b8c2e38075400bc3f9d8a635f5577fd4cea56b307",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B101",
+    "code": "354         # assert\n355         assert (\n356             start_balance == balance_after_deposit\n357         ), \"After unsucceed not logged deposit balance was changed\"\n358 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "76f31317536a56c2c92861a61ba4469fae572e6172e4ffa0fe0ee5065157f376",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B105",
+    "code": "361         correct_login = \"someLogin\"\n362         correct_password = \"somePassword\"\n363         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "ec85e338e92cd6f9d62ac9eb89bf7a2a95bc7dce27d3c8e1695f74f30bdf60d5",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B101",
+    "code": "384         # assert\n385         assert (\n386             exception.response is not None\n387         ), \"Response is null for no-money call of withdraw\"\n388         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "ed4455a107a67c30d3b5bdd3c9be12b2787e38983e0c786fa91656aaa78c932a",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B101",
+    "code": "387         ), \"Response is null for no-money call of withdraw\"\n388         assert (\n389             exception.response.code == OperationResponse.NO_MONEY\n390         ), \"Return code is not NO MONEY for no-money call of withdraw\"\n391         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "cdede042804335c890cb6a459deb8b24bbf09c5307696a5b0e0938180439b7bc",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B101",
+    "code": "390         ), \"Return code is not NO MONEY for no-money call of withdraw\"\n391         assert (\n392             exception.response.body == initial_balance\n393         ), \"Response body does not contain initial balance for no-money call of withdraw\"\n394 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "76f31317536a56c2c92861a61ba4469fae572e6172e4ffa0fe0ee5065157f376",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B105",
+    "code": "397         correct_login = \"someLogin\"\n398         correct_password = \"somePassword\"\n399         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "8526bf36e30b5dbbc8f73b4e49b8720afb5d5896a4da27bb0bb0d9da56a1bcb4",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B101",
+    "code": "422         # assert\n423         assert (\n424             actual_balance == deposit_amount - withdraw_amount\n425         ), \"Incorrect balance after successful withdraw\"\n426 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "76f31317536a56c2c92861a61ba4469fae572e6172e4ffa0fe0ee5065157f376",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B105",
+    "code": "429         correct_login = \"someLogin\"\n430         correct_password = \"somePassword\"\n431         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "44191a264e93b9f26fbdcca3c2c69b886994572503dfb2ee935a03d87fa92dc6",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B101",
+    "code": "459         # assert (сохранён оригинальный assert-текст)\n460         assert ret_balance == (\n461             delta_deposit - delta_withdraw\n462         ), \"getBalance after correct withdraw not equal to expected one\"\n463 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "76f31317536a56c2c92861a61ba4469fae572e6172e4ffa0fe0ee5065157f376",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B105",
+    "code": "466         correct_login = \"someLogin\"\n467         correct_password = \"somePassword\"\n468         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "85fe58586f4bc226f2e23156057aae12522c736081943a07a0e3a5190d49d8ad",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B101",
+    "code": "494         # assert\n495         assert (\n496             exc.response is not None\n497         ), 'Exception responce is null after exception(\"+OperationResponse.codeToErrorMessage(OperationResponse.NOT_LOGGED)+\") for withdraw'\n498         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "0aadc016e7d5d9fc232a7c4a2b2e89d121d6d9c1c3036efe7ac32368e77932a9",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B101",
+    "code": "497         ), 'Exception responce is null after exception(\"+OperationResponse.codeToErrorMessage(OperationResponse.NOT_LOGGED)+\") for withdraw'\n498         assert (\n499             exc.response.code == OperationResponse.NOT_LOGGED\n500         ), 'Exception code is not relevant to server answer after exception(\"+OperationResponse.codeToErrorMessage(OperationResponse.NOT_LOGGED)+\") for withdraw'\n501 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "76f31317536a56c2c92861a61ba4469fae572e6172e4ffa0fe0ee5065157f376",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B105",
+    "code": "504         correct_login = \"someLogin\"\n505         correct_password = \"somePassword\"\n506         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "3f3cc0217258dd041e4c3e1e4aafa430fa5c9ef2f13c40ab6d763bde4f8d5463",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B101",
+    "code": "540         # assert\n541         assert (\n542             balance_after == start_balance\n543         ), \"After not logged withdraw balance was changed\"\n544 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "76f31317536a56c2c92861a61ba4469fae572e6172e4ffa0fe0ee5065157f376",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B105",
+    "code": "555         correct_login = \"someLogin\"\n556         correct_password = \"somePassword\"\n557         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "09e3478fc11c902e6a011cf5621a9ce9246516ecd8861c350dc285c516c2a91e",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B101",
+    "code": "578         # assert\n579         assert (\n580             exc.response is not None\n581         ), f\"Exception response is null for withdraw after server code({OperationResponse.code_to_error_message(exception_code)})\"\n582         assert (\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "d00f0cb7a32a7419a018150c2e0ec0a89c2a135b4285108f9d3e2264d65693ee",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B101",
+    "code": "581         ), f\"Exception response is null for withdraw after server code({OperationResponse.code_to_error_message(exception_code)})\"\n582         assert (\n583             exc.response.code == exception_code\n584         ), f\"Exception code is not relevant to server answer for withdraw after server code({OperationResponse.code_to_error_message(exception_code)})\"\n585 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "76f31317536a56c2c92861a61ba4469fae572e6172e4ffa0fe0ee5065157f376",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B105",
+    "code": "596         correct_login = \"someLogin\"\n597         correct_password = \"somePassword\"\n598         session_id = 1\n",
+    "reason": "Synthetic credentials in isolated test cases; no real secret."
+  },
+  {
+    "fingerprint": "13bbcd8d46cc25f3439232d0cd535e93aeeee2c2b5061af453914e5d7cc7bb09",
+    "file": "tests/ru/hse/client/TestServerlessClientIntegrationData.py",
+    "rule": "B101",
+    "code": "628         # assert\n629         assert (\n630             balance_after_withdraw == start_balance\n631         ), \"After not logged withdraw the balance was changed\"\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "2da9170ce56b7b5021f3cc386f075b0861fd55aa6ecadb311631c2b93e08a5fa",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "19     response = R.from_string(R(R.SUCCEED, body).to_result_string())\n20     assert response.code == R.SUCCEED\n21     assert response.body == body\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "8165af016240e48562cc3dd3a14ab42ed5048e111bc4adcf87d99fdfec071eb2",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "20     assert response.code == R.SUCCEED\n21     assert response.body == body\n22     assert type(response.body) is type(body)\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "94a0a5ad6e3a93022b1bace871cc580137681b53518c99a08810748584891438",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "21     assert response.body == body\n22     assert type(response.body) is type(body)\n23 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "c0bdc514cf5e81c1a7e812400a383d24a997aba3a0041ce6c02c33d63ad0a141",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "27     restored = R.from_string(response.to_result_string())\n28     assert restored.body.code == R.NO_MONEY\n29     assert restored.body.body == 2.5\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "b911d0206ee3c918ceb3b9f5cd24323ce3b68150d5ac3f34c117395cf50580db",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "28     assert restored.body.code == R.NO_MONEY\n29     assert restored.body.body == 2.5\n30     error = OperationException(response)\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "d823f69fd890f71dc36750a0a0086eed803d79aa6dd8d90b94a0452433501864",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "30     error = OperationException(response)\n31     assert str(error) == \"INCORRECT RESPONCE[NOT ENOUGH MONEYS ON BALANCE[2.5]]\"\n32     assert error.to_result_string() == response.to_result_string()\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "1d7734f3a164e02d67af012cdf2770786cfc60e9f17afe360084e6bde57b07ab",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "31     assert str(error) == \"INCORRECT RESPONCE[NOT ENOUGH MONEYS ON BALANCE[2.5]]\"\n32     assert error.to_result_string() == response.to_result_string()\n33 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "946a877964ba8ab324d996c39ba68d92f481d2cb0efc36afd27c9c028328682c",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "39     response = R.from_string(text)\n40     assert response.code == R.UNDEFINED_ERROR\n41     assert response.body == text\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "b098b57ea9f178f8fea92bf25cc70b48d3e4246a1e516aa2de19d1aa0c6f666b",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "40     assert response.code == R.UNDEFINED_ERROR\n41     assert response.body == text\n42 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "8c9e034ffcbd95659d3b86ca41853310119380f834935fc163db0241a2b88f8b",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "49     )\n50     assert R.from_string(\"0|2|\" + payload).body == 0\n51     assert R(0, 0).to_result_string() == \"0|2|\" + payload\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "435f129ad7648c78ff4be0c9bedf90a7c40152debc8dd1706014d5e665160255",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "50     assert R.from_string(\"0|2|\" + payload).body == 0\n51     assert R(0, 0).to_result_string() == \"0|2|\" + payload\n52 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "3b8656597a7a03b36119e55649fcf654c28357b18a4ca9df5577ac557214471b",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "58     )\n59     assert response.code == R.UNDEFINED_ERROR\n60     with pytest.raises(TypeError):\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "73693db4e5c2bd7fbebaa6a57835ac150f0f58b61f2f21637aea76ed0a959717",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "71     account = getattr(manager, method)(\"user\", \"secret\")\n72     assert account.active_session == session\n73     getattr(auth, method).assert_called_once_with(\"user\", \"encoded_secret\")\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "b9c7a1b1a238975a323bb96b97cf261fd32a880292084382eaa22942e5c618b6",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "81     manager = AccountManager(auth, data)\n82     assert manager.login(\"user\", \"secret\") is None\n83     assert manager.get_exceptions()[-1].response.code == R.INCORRECT_RESPONSE\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "5f020d28ca95ad8079643d0eb3abe5be12f5dceace2f543eda2e122b6d8a6ed1",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "82     assert manager.login(\"user\", \"secret\") is None\n83     assert manager.get_exceptions()[-1].response.code == R.INCORRECT_RESPONSE\n84 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "fd7fa3a83aaf1fe51ea0b86523b851209eca2a04d1901ffe3c4c1df73b1c63dd",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "92     account = client.login(\"user\", \"secret\")\n93     assert client.logout(account)\n94     assert account.active_session is None\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "9ce505639bd24d949fef57e248664f307f151b40d8037e6d75e1690d345a694e",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "93     assert client.logout(account)\n94     assert account.active_session is None\n95     assert account.deposit(10.0).code == R.NOT_LOGGED\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "683f10fe44c4d20f8b90f9bc7a7afa9e4d31fd360d47e62acb783b873deb7558",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "94     assert account.active_session is None\n95     assert account.deposit(10.0).code == R.NOT_LOGGED\n96     client.get_account_manager().get_exceptions().append(OperationException(R(5)))\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "5d86ca095821871744a42c260cfb3901ed025d5ac6ba9756b26f7e32c9bb14a6",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "96     client.get_account_manager().get_exceptions().append(OperationException(R(5)))\n97     assert client.get_account_manager().get_exceptions() == []\n98 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "49c3ef9b195393aeb9c8c3bfee949ae97ae64e079871397a5bb9f6e2304af80e",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "113         post.return_value.text = \"0\"\n114         assert (\n115             getattr(ApiClient(\"https://example.test/\"), method)(*args).code == R.SUCCEED\n116         )\n117         assert post.call_args.args[0] == \"https://example.test\" + path\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "f63a4eba7ea721896f12fe9ac6e1d033de066acdddc77105165bdf31583a17ef",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "116         )\n117         assert post.call_args.args[0] == \"https://example.test\" + path\n118         assert post.call_args.kwargs[\"timeout\"] == 10\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "85ee60f56165a3bf150088b395cfbaee48ab06f07261dd2dbae8ff32b410009a",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "117         assert post.call_args.args[0] == \"https://example.test\" + path\n118         assert post.call_args.kwargs[\"timeout\"] == 10\n119         assert post.call_args.kwargs.get(\"verify\", True) is True\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "6921b147c8bcc5f672700045ce524615087798c8d442b2eb8d0abf0a94333f49",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "118         assert post.call_args.kwargs[\"timeout\"] == 10\n119         assert post.call_args.kwargs.get(\"verify\", True) is True\n120         if method in {\"deposit\", \"withdraw\"}:\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "235d67acb4ff39f88bfa421545d5832070efb971ff80c09052a52929f13c51c0",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "120         if method in {\"deposit\", \"withdraw\"}:\n121             assert post.call_args.kwargs[\"json\"] == {\n122                 \"login\": \"user\",\n123                 \"session\": 1,\n124                 \"amount\": 10.0,\n125             }\n126 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "636b2ccf1e1072701efbad99cfbe7668de2511aa7d5b586bdf2bfd8555232bdd",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "137     with patch(\"ru.hse.client.ApiClient.requests.post\", side_effect=error):\n138         assert ApiClient(\"https://example.test\").get_balance(\"user\", 1).code == code\n139 \n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "bba9cdde014313000d4bb046e1d3c069c73e19cfd2cf22fa3a6fa6bc2595976c",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "143         connect.side_effect = [OSError(\"offline\"), MagicMock()]\n144         assert ApiClient(\"http://localhost:7000\").ping(\"localhost\", 2)\n145         assert connect.call_count == 2\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "e620a816839c0f0bf9c70009bbd1e36aab1ad7f2bbaffe8116df5d38cebddbec",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "144         assert ApiClient(\"http://localhost:7000\").ping(\"localhost\", 2)\n145         assert connect.call_count == 2\n146         connect.assert_called_with((\"localhost\", 7000), timeout=1)\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  },
+  {
+    "fingerprint": "da09e89ae17f73cd62b770b52ae1715b6475906d2d93ca182491804e2b0a20b2",
+    "file": "tests/test_regressions.py",
+    "rule": "B101",
+    "code": "147     with patch(\"ru.hse.client.ApiClient.socket.create_connection\", side_effect=OSError):\n148         assert not ApiClient(\"http://localhost:7000\").ping(\"localhost\", 2)\n",
+    "reason": "Pytest assertion; tests are run without Python -O."
+  }
+]
